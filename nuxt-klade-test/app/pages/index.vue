@@ -1,76 +1,64 @@
+<script setup>
+const config = useRuntimeConfig()
+const appName = config.public.appName || '(not set)'
+const apiUrl = config.public.apiUrl || 'https://jsonplaceholder.typicode.com/todos/1'
+const appNameSet = Boolean(config.public.appName)
+const { data, error } = await useFetch(apiUrl)
+</script>
+
 <template>
-  <div>
-    <UPageHero
-      title="Nuxt Starter Template"
-      description="A production-ready starter template powered by Nuxt UI. Build beautiful, accessible, and performant applications in minutes, not hours."
-      :links="[{
-        label: 'Get started',
-        to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-        target: '_blank',
-        trailingIcon: 'i-lucide-arrow-right',
-        size: 'xl'
-      }, {
-        label: 'Use this template',
-        to: 'https://github.com/nuxt-ui-templates/starter',
-        target: '_blank',
-        icon: 'i-simple-icons-github',
-        size: 'xl',
-        color: 'neutral',
-        variant: 'subtle'
-      }]"
-    />
-
-    <UPageSection
-      id="features"
-      title="Everything you need to build modern Nuxt apps"
-      description="Start with a solid foundation. This template includes all the essentials for building production-ready applications with Nuxt UI's powerful component system."
-      :features="[{
-        icon: 'i-lucide-rocket',
-        title: 'Production-ready from day one',
-        description: 'Pre-configured with TypeScript, ESLint, Tailwind CSS, and all the best practices. Focus on building features, not setting up tooling.'
-      }, {
-        icon: 'i-lucide-palette',
-        title: 'Beautiful by default',
-        description: 'Leveraging Nuxt UI\'s design system with automatic dark mode, consistent spacing, and polished components that look great out of the box.'
-      }, {
-        icon: 'i-lucide-zap',
-        title: 'Lightning fast',
-        description: 'Optimized for performance with SSR/SSG support, automatic code splitting, and edge-ready deployment. Your users will love the speed.'
-      }, {
-        icon: 'i-lucide-blocks',
-        title: '100+ components included',
-        description: 'Access Nuxt UI\'s comprehensive component library. From forms to navigation, everything is accessible, responsive, and customizable.'
-      }, {
-        icon: 'i-lucide-code-2',
-        title: 'Developer experience first',
-        description: 'Auto-imports, hot module replacement, and TypeScript support. Write less boilerplate and ship more features.'
-      }, {
-        icon: 'i-lucide-shield-check',
-        title: 'Built for scale',
-        description: 'Enterprise-ready architecture with proper error handling, SEO optimization, and security best practices built-in.'
-      }]"
-    />
-
-    <UPageSection>
-      <UPageCTA
-        title="Ready to build your next Nuxt app?"
-        description="Join thousands of developers building with Nuxt and Nuxt UI. Get this template and start shipping today."
-        variant="subtle"
-        :links="[{
-          label: 'Start building',
-          to: 'https://ui.nuxt.com/docs/getting-started/installation/nuxt',
-          target: '_blank',
-          trailingIcon: 'i-lucide-arrow-right',
-          color: 'neutral'
-        }, {
-          label: 'View on GitHub',
-          to: 'https://github.com/nuxt-ui-templates/starter',
-          target: '_blank',
-          icon: 'i-simple-icons-github',
-          color: 'neutral',
-          variant: 'outline'
-        }]"
-      />
-    </UPageSection>
-  </div>
+  <main class="klade-probe">
+    <h1>Klade Nuxt probe</h1>
+    <p class="sub">
+      Set <code>NUXT_PUBLIC_APP_NAME</code> and <code>NUXT_PUBLIC_API_URL</code> in Klade.
+      They map to <code>runtimeConfig.public</code> and are inlined at <code>nuxt build</code>.
+    </p>
+    <section class="card">
+      <div class="row">
+        <span class="k">Status</span>
+        <span :class="appNameSet ? 'ok' : 'bad'">
+          {{ appNameSet ? 'NUXT_PUBLIC_APP_NAME injected' : 'NUXT_PUBLIC_APP_NAME missing' }}
+        </span>
+      </div>
+      <div class="row"><span class="k">NUXT_PUBLIC_APP_NAME</span><span class="v">{{ appName }}</span></div>
+      <div class="row"><span class="k">NUXT_PUBLIC_API_URL</span><span class="v">{{ apiUrl }}</span></div>
+    </section>
+    <section class="card">
+      <div class="row"><span class="k">Fetched JSON</span><span class="k">GET {{ apiUrl }}</span></div>
+      <pre>{{ JSON.stringify(error ? { error: error.message } : data, null, 2) }}</pre>
+    </section>
+  </main>
 </template>
+
+<style scoped>
+.klade-probe {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+  min-height: 100vh;
+  background: #0b1220;
+  color: #e8eef7;
+}
+h1 { margin: 0 0 .4rem; font-size: 1.6rem; }
+.sub { color: #9fb0c8; margin-bottom: 1.5rem; }
+.card {
+  background: #121b2c;
+  border: 1px solid #24324a;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid #1e2a40;
+}
+.row:last-child { border-bottom: 0; }
+.k { color: #9fb0c8; }
+.v { font-family: ui-monospace, monospace; word-break: break-all; }
+.ok { color: #4ade80; font-family: ui-monospace, monospace; }
+.bad { color: #f87171; font-family: ui-monospace, monospace; }
+pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: .85rem; }
+</style>
